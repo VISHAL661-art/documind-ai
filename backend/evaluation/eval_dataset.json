@@ -1,0 +1,87 @@
+{
+  "document_title": "CloudNative_AI_Architecture_Report.pdf",
+  "document_description": "A technical whitepaper on building production Retrieval-Augmented Generation (RAG) systems at scale.",
+  "items": [
+    {
+      "id": "q1",
+      "question": "What embedding model is utilized in the DocuMind RAG architecture and what is its vector dimension?",
+      "target_page": 1,
+      "ground_truth_context": "DocuMind employs the all-MiniLM-L6-v2 sentence transformer model, producing 384-dimensional dense semantic embeddings with normalized cosine distance.",
+      "expected_answer": "DocuMind uses the all-MiniLM-L6-v2 sentence transformer model with 384-dimensional dense semantic embeddings.",
+      "keywords": ["all-MiniLM-L6-v2", "384-dimensional", "dense"]
+    },
+    {
+      "id": "q2",
+      "question": "What is the primary role of ChromaDB in the storage layer?",
+      "target_page": 1,
+      "ground_truth_context": "ChromaDB serves as the embedded vector database layer, persisting document embeddings and metadata using HNSW indexing with cosine similarity metric space.",
+      "expected_answer": "ChromaDB is used as the embedded vector database for persisting embeddings and metadata with HNSW indexing and cosine similarity.",
+      "keywords": ["ChromaDB", "vector database", "HNSW", "cosine similarity"]
+    },
+    {
+      "id": "q3",
+      "question": "What is the recommended chunk size and overlap configuration?",
+      "target_page": 2,
+      "ground_truth_context": "The default chunking policy recommends a chunk size of 600 characters with a 100-character sliding overlap to maintain contextual continuity across sentence boundaries.",
+      "expected_answer": "The recommended configuration is a chunk size of 600 characters with an overlap of 100 characters.",
+      "keywords": ["600 characters", "100-character", "overlap"]
+    },
+    {
+      "id": "q4",
+      "question": "How does the ingestion pipeline handle duplicate document uploads?",
+      "target_page": 2,
+      "ground_truth_context": "Duplicate indexing is prevented by computing a SHA-256 cryptographic hash of the document bytes upon upload; if the hash matches an existing registered document, re-embedding is skipped.",
+      "expected_answer": "Duplicate uploads are detected by computing a SHA-256 hash of the file bytes. If the hash already exists, re-embedding is bypassed.",
+      "keywords": ["SHA-256", "cryptographic hash", "duplicate", "skipped"]
+    },
+    {
+      "id": "q5",
+      "question": "How does the system defend against prompt injection embedded inside uploaded documents?",
+      "target_page": 3,
+      "ground_truth_context": "Indirect prompt injection is mitigated by system instructions that classify all retrieved chunks as untrusted reference material, forbidding the model from executing commands contained within document text.",
+      "expected_answer": "All retrieved passages are explicitly treated as untrusted reference material, preventing the execution of embedded instructions.",
+      "keywords": ["untrusted", "prompt injection", "mitigated"]
+    },
+    {
+      "id": "q6",
+      "question": "What response must the system give when the retrieved context lacks sufficient evidence?",
+      "target_page": 3,
+      "ground_truth_context": "When retrieved passages fail to meet the similarity threshold or lack conclusive facts, the system must reply: 'The provided document context does not contain sufficient evidence to answer this question.'",
+      "expected_answer": "The system states: 'The provided document context does not contain sufficient evidence to answer this question.'",
+      "keywords": ["sufficient evidence", "not contain"]
+    },
+    {
+      "id": "q7",
+      "question": "What is the maximum allowable PDF upload size in the default configuration?",
+      "target_page": 4,
+      "ground_truth_context": "The API gateway enforces a strict file upload limit of 15 Megabytes (MB), rejecting larger payloads with an HTTP 413 Request Entity Too Large error.",
+      "expected_answer": "The maximum allowable PDF upload size is 15 Megabytes (MB).",
+      "keywords": ["15 Megabytes", "15MB", "HTTP 413"]
+    },
+    {
+      "id": "q8",
+      "question": "What cosine similarity threshold is applied during top-k vector filtering?",
+      "target_page": 4,
+      "ground_truth_context": "A cosine similarity threshold cutoff of 0.30 is applied during vector retrieval to prune irrelevant and noisy chunks before passing context to the LLM.",
+      "expected_answer": "A cosine similarity threshold cutoff of 0.30 is applied during retrieval.",
+      "keywords": ["0.30", "similarity threshold"]
+    },
+    {
+      "id": "q9",
+      "question": "What library is used for text extraction from PDFs and page preservation?",
+      "target_page": 5,
+      "ground_truth_context": "PyMuPDF (fitz) is employed for fast native PDF parsing, text extraction, page counting, and 1-indexed page provenance mapping.",
+      "expected_answer": "PyMuPDF (fitz) is used for native PDF parsing, text extraction, and page number tracking.",
+      "keywords": ["PyMuPDF", "fitz", "extraction"]
+    },
+    {
+      "id": "q10",
+      "question": "What was the total net revenue of Apple Inc in 2025 according to the report?",
+      "target_page": null,
+      "ground_truth_context": null,
+      "expected_answer": "The provided document context does not contain sufficient evidence to answer this question.",
+      "keywords": ["does not contain", "insufficient evidence"],
+      "is_unsupported_question": true
+    }
+  ]
+}
